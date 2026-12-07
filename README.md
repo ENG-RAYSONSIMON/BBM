@@ -8,6 +8,8 @@
 
 Each business (tenant) gets its own products, stock, customers, staff and reports, and can never see another business's data.
 
+**Docker from day one:** the whole development stack (PostgreSQL, Redis, API, frontend and a mail catcher) starts with one `docker compose up`, and production runs from images built by GitHub Actions through a separate Compose file.
+
 ## Key features
 
 - **Sales and credit:** one atomic sale screen. Stock is taken from the earliest-expiring batches, expired stock is never sold, and price and cost are snapshotted. Customers can pay part or nothing, and repayments are tracked per sale and per customer.
@@ -33,11 +35,21 @@ Each business (tenant) gets its own products, stock, customers, staff and report
 | Backend | Python, Django 6, Django REST Framework, SimpleJWT, drf-spectacular (OpenAPI) |
 | Frontend | React 19, TypeScript, Vite, Tailwind CSS 4, shadcn/ui, TanStack Query, React Hook Form, Zod, Recharts, i18next |
 | Data | PostgreSQL 15, Redis 7 |
-| DevOps | Docker Compose, nginx and gunicorn, GitHub Actions publishing images to GHCR, Dokploy/Traefik on a VPS |
+| Docker and DevOps | Docker and Docker Compose for development and production, nginx and gunicorn in production, GitHub Actions publishing images to GHCR, Dokploy/Traefik on a VPS |
 
-## Run it locally
+## Run it with Docker
 
-You only need Docker (Compose v2) and Git. Ports 5173, 8000, 5433, 6379 and 8025 must be free.
+Nothing to install except Docker (Compose v2) and Git. Ports 5173, 8000, 5433, 6379 and 8025 must be free.
+
+| Container | What it runs |
+| --- | --- |
+| `db` | PostgreSQL 15 |
+| `redis` | Redis 7, used for rate-limit counters |
+| `backend` | Django API (hot reload) |
+| `frontend` | React app on the Vite dev server (hot reload) |
+| `mailpit` | Catches the emails the app sends, such as password resets |
+
+Production uses a separate `compose.production.yml` that adds nginx, gunicorn and a scheduler for stock alerts and cleanup.
 
 ```bash
 git clone https://github.com/ENG-RAYSONSIMON/BBM.git
