@@ -192,7 +192,7 @@ the container never mix with anything you install locally.
 `docker-compose.yml` is for development only (runserver, Vite, Mailpit); nginx,
 gunicorn and the scheduler are in `compose.production.yml`.
 
-**Production:** [VPS deployment guide](docs/DEPLOYMENT.md) describes the separate
+**Production:** [VPS deployment guide](DEPLOYMENT.md) describes the separate
 `compose.production.yml`, GHCR images, and existing Dokploy Traefik routing for
 `bbm.mauzo.tz` / `bbmapi.mauzo.tz`. Nginx serves collected static files and public
 product images from shared volumes; private receipts remain API-only. The
